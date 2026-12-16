@@ -10,10 +10,13 @@ async function connectDatabase(uri) {
   try {
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 7000 });
     console.log('Connected to MongoDB');
-    if (await Track.estimatedDocumentCount() === 0) {
-      await Track.insertMany(starterTracks);
-      console.log(`Added ${starterTracks.length} starter tracks to the Musistry catalog`);
-    }
+    const existing = await Track.find({}, { slug: 1 }).lean();
+    const existingSlugs = new Set(existing.map(track => track.slug));
+    const missingTracks = starterTracks.filter(track => !existingSlugs.has(track.slug));
+    if (missingTracks.length) await Track.insertMany(missingTracks, { ordered: false });
+    const busDriverSlugs = starterTracks.filter(track => track.playlist === 'bus-driver').map(track => track.slug);
+    if (busDriverSlugs.length) await Track.updateMany({ slug: { $in: busDriverSlugs } }, { $set: { playlist: 'bus-driver' } });
+    if (missingTracks.length) console.log(`Added ${missingTracks.length} new starter tracks to the Musistry catalog`);
     return true;
   } catch (error) {
     console.warn(`MongoDB unavailable; using the bundled demo catalog. ${error.message}`);
