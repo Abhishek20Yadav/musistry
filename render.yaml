@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: musistry-api
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        value: '*'
+      - key: MONGODB_URI
+        sync: false
