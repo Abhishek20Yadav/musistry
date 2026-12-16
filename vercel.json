@@ -1,7 +1,4 @@
 {
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build",
-  "outputDirectory": "client/dist",
   "rewrites": [
     {
       "source": "/api/:path*",
