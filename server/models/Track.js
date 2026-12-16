@@ -7,7 +7,7 @@ const trackSchema = new mongoose.Schema({
   language: { type: String, required: true, index: true },
   year: { type: Number, default: null },
   mood: { type: [String], default: [], index: true },
-  spotifyId: { type: String, required: true },
+  youtubeId: { type: String, required: true },
   note: { type: String, default: '' },
   tone: { type: String, default: 'lilac' },
   featured: { type: Boolean, default: false },
