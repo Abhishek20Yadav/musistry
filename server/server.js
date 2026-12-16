@@ -15,9 +15,9 @@ app.use(cors({ origin: process.env.CLIENT_ORIGIN || ['http://localhost:5173', `h
 app.use(express.json({ limit: '100kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }));
 app.use('/api', createMusicRouter(() => mongoose.connection.readyState === 1));
-app.get('/api/health', (req, res) => res.json({ ok: true, database: mongoose.connection.readyState === 1 ? 'connected' : 'demo-catalog' }));
 app.get('/', (req, res) => res.json({ ok: true, service: 'Musistry API', health: '/api/health' }));
-app.use((req, res) => res.status(404).json({ error: 'API route not found.' }));
+app.get('/api/health', (req, res) => res.json({ ok: true, database: mongoose.connection.readyState === 1 ? 'connected' : 'demo-catalog' }));
+app.use((req, res) => res.status(404).json({ error: 'Route not found.' }));
 app.use((error, req, res, next) => {
   console.error(error);
   if (error.name === 'ValidationError') return res.status(400).json({ error: 'Invalid request.' });
