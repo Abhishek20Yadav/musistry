@@ -1,4 +1,4 @@
-export const languages = ['All languages', 'Hindi', 'English', 'Bhojpuri', 'Punjabi', 'Tamil', 'Other'];
+export const languages = ['All languages', 'Hindi', 'English', 'Haryanvi', 'Punjabi', 'Bhojpuri', 'Tamil', 'Telugu', 'Malayalam', 'Kannada', 'Other'];
 
 export const moods = [
   { id: 'soft', label: 'Soft & slow', emoji: '☁️', note: 'For a quieter kind of day' },
@@ -46,5 +46,6 @@ export const tracks = [
   { id: 'panwadi-khesari', title: 'Panwadi', artist: 'Khesari Lal Yadav, Masoom Sharma, Dev Negi', language: 'Bhojpuri', year: 2025, mood: ['happy', 'energy'], youtubeId: 'LL13jLv_2gk', note: 'A big wedding dance track', tone: 'orange', featured: false },
   { id: 'thik-hai-khesari', title: 'Thik Hai', artist: 'Khesari Lal Yadav', language: 'Bhojpuri', year: 2018, mood: ['happy', 'energy', 'nostalgia'], youtubeId: '2bU7jEkpAck', note: 'A fan-favourite Bhojpuri earworm', tone: 'pink', featured: true },
   { id: 'sarso-ke-sagiya', title: 'Sarso Ke Sagiya', artist: 'Khesari Lal Yadav, Priyanka Singh', language: 'Bhojpuri', year: 2017, mood: ['happy', 'energy', 'nostalgia'], youtubeId: 'l4431n3MYLQ', note: 'A classic from Mehandi Laga Ke Rakhna', tone: 'orange', featured: true },
-  { id: 'marad-abhi-baccha-ba', title: 'Marad Abhi Baccha Ba', artist: 'Khesari Lal Yadav, Priyanka Singh', language: 'Bhojpuri', year: 2018, mood: ['happy', 'energy', 'nostalgia'], youtubeId: 'RZHWuTrfAX0', note: 'A much-loved Bhojpuri movie hit', tone: 'pink', featured: true }
+  { id: 'marad-abhi-baccha-ba', title: 'Marad Abhi Baccha Ba', artist: 'Khesari Lal Yadav, Priyanka Singh', language: 'Bhojpuri', year: 2018, mood: ['happy', 'energy', 'nostalgia'], youtubeId: 'RZHWuTrfAX0', note: 'A much-loved Bhojpuri movie hit', tone: 'pink', featured: true },
+  { id: 'shree-hanuman-chalisa', title: 'Shree Hanuman Chalisa', artist: 'Hariharan, Gulshan Kumar', language: 'Hindi', year: 1992, mood: ['soft', 'focus'], youtubeId: '72gEgMb2ZUk', note: 'A devotional classic from T-Series Bhakti Sagar', tone: 'gold', featured: false, playlist: 'bhakti' }
 ];

@@ -11,7 +11,7 @@ const trackSchema = new mongoose.Schema({
   note: { type: String, default: '' },
   tone: { type: String, default: 'lilac' },
   featured: { type: Boolean, default: false },
-  playlist: { type: String, enum: ['', 'bus-driver', 'nostalgia'], default: '', index: true },
+  playlist: { type: String, enum: ['', 'bhakti', 'bus-driver', 'nostalgia'], default: '', index: true },
   plays: { type: Number, default: 0 }
 }, { timestamps: true });
 

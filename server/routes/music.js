@@ -23,7 +23,7 @@ function createMusicRouter(getDatabaseReady) {
     if (!title || !artist || !youtubeId) throw new Error('Title, artist, and a valid YouTube video link or ID are required.');
     const slug = String(body.slug || `${title}-${artist}`).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
     const allowedTones = ['lilac', 'peach', 'orange', 'pink', 'blue', 'lavender', 'gold', 'mint'];
-    const playlist = ['bus-driver', 'nostalgia'].includes(body.collection || body.playlist) ? (body.collection || body.playlist) : '';
+    const playlist = ['bhakti', 'bus-driver', 'nostalgia'].includes(body.collection || body.playlist) ? (body.collection || body.playlist) : '';
     return { slug, title, artist, language: String(body.language || 'Hindi').trim().slice(0, 32), year: Number(body.year) || null, mood: Array.isArray(body.mood) ? body.mood.map(x => String(x).slice(0, 32)).slice(0, 8) : String(body.mood || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 8), youtubeId, note: String(body.note || '').trim().slice(0, 180), tone: allowedTones.includes(body.tone) ? body.tone : 'lilac', featured: Boolean(body.featured), playlist };
   }
 
